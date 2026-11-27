@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DERECHO SIMPLE · Estudio Jurídico </title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: {
+                            950: '#1D2126',
+                            900: '#2A2F35',
+                            800: '#3A3F45',
+                            700: '#505760',
+                            600: '#6B737E',
+                        },
+                        pastel: {
+                            mint: '#D4EFF2',
+                            pearl: '#EDF1F4',
+                            peach: '#F7E8E1',
+                            teal: '#2A7B88',
+                            tealDark: '#1E5D68',
+                        },
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F4F1EC',
+                            200: '#E8E2D9',
+                            300: '#D6CEC2',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .bg-derecho-gradient {
+            background: linear-gradient(135deg, #D4EFF2 0%, #EDF1F4 55%, #F7E8E1 100%);
+        }
+
+        .editorial-arch-frame {
+            border-radius: 20px 105px 20px 20px;
+        }
+
+        @media (max-width: 640px) {
+            .editorial-arch-frame {
+                border-radius: 18px 72px 18px 18px;
+            }
+        }
+
+        @keyframes kenBurnsMotion {
+            0% { transform: scale(1) translate3d(0%, 0%, 0); }
+            50% { transform: scale(1.06) translate3d(-1.2%, -1%, 0); }
+            100% { transform: scale(1) translate3d(0%, 0%, 0); }
+        }
+
+        @keyframes gentleFloatMotion {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes whatsappPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .motion-ken-burns {
+            animation: kenBurnsMotion 20s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .motion-float {
+            animation: gentleFloatMotion 5.5s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .whatsapp-pulse-btn {
+            animation: whatsappPulse 2.6s infinite;
+        }
+
+        .photo-clear {
+            filter: brightness(1.05) contrast(1.03) saturate(1.04);
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F4F1EC; }
+        ::-webkit-scrollbar-thumb { background: #8FA3AE; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3A3F45; }
+    </style>
+</head>
+<body class="bg-sand-50 text-charcoal-800 font-sans antialiased overflow-x-hidden selection:bg-pastel-teal selection:text-white">
+
+    <!-- ==================== 1. NAVBAR FIJO ==================== -->
+    <header id="navbar" class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-sand-200/80 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo Oficial (00.png) -->
+                <a href="#inicio" class="flex items-center space-x-3 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-2xl bg-derecho-gradient border border-pastel-teal/20 flex items-center justify-center overflow-hidden shadow-sm group-hover:scale-105 transition-transform duration-300">
+                        <img src="imag/00.png"
+                             onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='00.png';}else{this.onerror=null;this.src='https://placehold.co/120x120/D4EFF2/1D2126?text=DS';}"
+                             alt="Logotipo Derecho Simple · Estudio Jurídico"
+                             class="w-full h-full object-cover photo-clear">
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-base sm:text-lg font-extrabold tracking-tight text-charcoal-800">
+                            DERECHO SIMPLE
+                        </span>
+                        <span class="block text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-charcoal-600 uppercase">
+                            ESTUDIO JURÍDICO 
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav aria-label="Menú principal" class="hidden lg:flex items-center space-x-7">
+                    <a href="#quienes-somos" class="text-sm font-semibold text-charcoal-700 hover:text-pastel-teal transition-colors">
+                        Quiénes Somos
+                    </a>
+                    <a href="#como-trabajamos" class="text-sm font-semibold text-charcoal-700 hover:text-pastel-teal transition-colors">
+                        Cómo Trabajamos
+                    </a>
+
+                    <!-- Desplegable Especialidades -->
+                    <div class="relative group">
+                        <a href="#otros-temas" class="inline-flex items-center space-x-1.5 text-sm font-semibold text-charcoal-700 hover:text-pastel-teal transition-colors py-2">
+                            <span>Especialidades</span>
+                            <i class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200 group-hover:rotate-180"></i>
+                        </a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-2 w-80 z-50">
+                            <div class="rounded-2xl bg-white shadow-xl border border-sand-200 p-2 space-y-1">
+                                <button type="button" onclick="openSpecialty('transito', true)" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sand-100 transition-colors flex items-start space-x-3">
+                                    <i class="fa-solid fa-car-burst text-pastel-teal mt-1"></i>
+                                    <div>
+                                        <span class="block text-sm font-bold text-charcoal-800">Accidentes de Tránsito</span>
+                                        <span class="block text-xs text-charcoal-600">Reclamos a aseguradoras por lesiones y daños</span>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="openSpecialty('sucesiones', true)" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sand-100 transition-colors flex items-start space-x-3">
+                                    <i class="fa-solid fa-file-signature text-pastel-teal mt-1"></i>
+                                    <div>
+                                        <span class="block text-sm font-bold text-charcoal-800">Sucesiones</span>
+                                        <span class="block text-xs text-charcoal-600">Declaratoria de herederos e inscripción</span>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="openSpecialty('divorcios', true)" class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-sand-100 transition-colors flex items-start space-x-3">
+                                    <i class="fa-solid fa-people-roof text-pastel-teal mt-1"></i>
+                                    <div>
+                                        <span class="block text-sm font-bold text-charcoal-800">Derecho de Familia</span>
+                                        <span class="block text-xs text-charcoal-600">Divorcios, cuota alimentaria y cuidado personal</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#ubicaciones" class="text-sm font-semibold text-charcoal-700 hover:text-pastel-teal transition-colors">
+                        Ubicaciones
+                    </a>
+                    <a href="#contacto" class="text-sm font-semibold text-charcoal-700 hover:text-pastel-teal transition-colors">
+                        Contacto
+                    </a>
+                </nav>
+
+                <!-- Botón WhatsApp Navbar -->
+                <div class="hidden sm:flex items-center space-x-3">
+                    <a data-wa-link="survey" href="#"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition-all duration-300 hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Hablemos por WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button type="button" id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl border border-sand-200 text-charcoal-800 hover:bg-sand-100 transition-colors">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Cajón Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-sand-200 px-4 py-5 space-y-2 shadow-xl">
+            <a href="#quienes-somos" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-sand-100">Quiénes Somos y Visión</a>
+            <a href="#como-trabajamos" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-sand-100">Cómo Trabajamos</a>
+            <button type="button" onclick="closeMobileMenu(); openSpecialty('transito', true)" class="w-full text-left block px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-sand-100">Accidentes de Tránsito</button>
+            <button type="button" onclick="closeMobileMenu(); openSpecialty('sucesiones', true)" class="w-full text-left block px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-sand-100">Sucesiones</button>
+            <button type="button" onclick="closeMobileMenu(); openSpecialty('divorcios', true)" class="w-full text-left block px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-sand-100">Derecho de Familia</button>
+            <a href="#ubicaciones" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-sand-100">Ubicaciones (San Martín · Palmira · Las Heras)</a>
+            <a href="#otros-temas" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-sand-100">Todas las Áreas Legales</a>
+            <a href="#contacto" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-charcoal-800 hover:bg-sand-100">Contanos Tu Caso</a>
+            <div class="pt-2">
+                <a data-wa-link="survey" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-xl bg-emerald-700 text-white font-bold text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Hablemos por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO PRINCIPAL (ÚNICA APARICIÓN DE IMAGEN CONJUNTA 01) ==================== -->
+    <section id="inicio" class="relative bg-derecho-gradient overflow-hidden py-16 sm:py-24 lg:py-28 border-b border-sand-200/70">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-white/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-pastel-peach/70 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-pastel-teal/20 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-pastel-teal animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-bold text-charcoal-800 tracking-wide">
+                            Atención Virtual y Presencial en San Martín, Palmira y Las Heras
+                        </span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h1 class="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold text-charcoal-900 leading-[1.14] tracking-tight">
+                            Trabajamos con la convicción de que el ejercicio del <span class="text-pastel-teal">Derecho</span> requiere solvencia académica y calidez humana.
+                        </h1>
+
+                        <p class="text-base sm:text-lg lg:text-xl text-charcoal-700 leading-relaxed max-w-2xl">
+                            "Detrás de cada expediente hay personas, decisiones importantes y consecuencias reales." — Acompañamos cada paso procesal en Mendoza.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-1">
+                        <a data-wa-link="survey" href="#"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center space-x-2.5 px-7 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base shadow-lg shadow-emerald-900/15 transition-all duration-300 hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Hablemos por WhatsApp</span>
+                        </a>
+                        <a href="#ubicaciones"
+                           class="inline-flex items-center justify-center space-x-2 px-7 py-4 rounded-2xl bg-white/95 hover:bg-white text-charcoal-900 font-bold text-base border border-sand-300 shadow-sm transition-all duration-300 hover:-translate-y-0.5">
+                            <i class="fa-solid fa-location-dot text-pastel-teal"></i>
+                            <span>Ver Ubicaciones en Mendoza</span>
+                        </a>
+                    </div>
+
+                    <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-charcoal-800/10 text-sm">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-white/90 text-pastel-teal flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span class="font-semibold text-charcoal-800">Egresados de la UNCUYO</span>
+                        </div>
+                        <a href="#ubicaciones" class="flex items-center space-x-2.5 group">
+                            <div class="w-8 h-8 rounded-lg bg-white/90 text-pastel-teal flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span class="font-semibold text-charcoal-800 group-hover:text-pastel-teal transition-colors">San Martín · Palmira · Las Heras</span>
+                        </a>
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-white/90 text-pastel-teal flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-laptop-house"></i>
+                            </div>
+                            <span class="font-semibold text-charcoal-800">Consultas virtuales y presenciales</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Asimétrica Editorial con Retrato Conjunto (imag/01) en alta claridad -->
+                <div class="lg:col-span-5">
+                    <div id="hero-parallax-wrapper" class="relative max-w-md mx-auto lg:ml-auto">
+                        <div class="editorial-arch-frame bg-white p-3.5 sm:p-4 shadow-2xl border border-sand-200 motion-float">
+                            <div class="editorial-arch-frame overflow-hidden bg-white relative aspect-[4/4.6]">
+                                <img src="imag/01.jpg"
+                                     onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='imag/01.png';}else{this.onerror=null;this.src='https://placehold.co/800x920/FFFFFF/2A2F35?text=Maximiliano+Mori+%26+Celeste+Yanzon';}"
+                                     alt="Celeste Yanzón y Maximiliano Mori — Titulares de Derecho Simple"
+                                     class="w-full h-full object-cover object-top photo-clear motion-ken-burns">
+                            </div>
+                            <div class="pt-4 pb-1 px-2 flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-pastel-teal">Egresados UNCUYO · Mendoza</p>
+                                    <p class="text-sm font-extrabold text-charcoal-900 leading-snug">Maximiliano Mori · Celeste Yanzón</p>
+                                    <p class="text-xs text-charcoal-600 font-medium">Abogado · Abogada</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-derecho-gradient flex items-center justify-center text-charcoal-900 flex-shrink-0">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. QUIÉNES SOMOS + EQUIPO ==================== -->
+    <section id="quienes-somos" class="py-20 sm:py-28 bg-sand-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="space-y-6 reveal-up">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-pastel-teal">
+                    Quiénes Somos
+                </span>
+                <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-charcoal-900 leading-tight max-w-4xl">
+                    Queremos que dejes tu caso en nuestras manos con tranquilidad y confianza.
+                </h2>
+
+                <p class="text-base sm:text-lg text-charcoal-700 leading-relaxed max-w-4xl">
+                    En <strong class="text-charcoal-900 font-bold">Derecho Simple · Estudio Jurídico</strong> nos involucramos en cada proceso, judicial o extrajudicial, con soluciones legales claras y orientadas a resultados. Nuestro compromiso es que el camino hacia la justicia sea accesible, comprensible y eficaz. En nuestras redes vas a encontrar datos relevantes sobre tus derechos, cómo ejercerlos y por qué recurrir con nosotros para asesorarte de la mejor manera.
+                </p>
+
+                <!-- Pilares del Video: 01, 02 y 03 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+                    <div class="rounded-3xl bg-white border border-sand-200 p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-pastel-mint/80 text-pastel-teal text-xs font-extrabold tracking-wider mb-3">
+                                01
+                            </span>
+                            <h3 class="text-base font-extrabold text-charcoal-900 leading-snug mb-2">
+                                Soluciones Concretas y Efectivas
+                            </h3>
+                            <p class="text-xs sm:text-sm text-charcoal-700 leading-relaxed">
+                                Trabajamos con la convicción de que el ejercicio del Derecho requiere solvencia académica y calidez humana en cada paso procesal.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-white border border-sand-200 p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-pastel-pearl text-pastel-teal text-xs font-extrabold tracking-wider mb-3">
+                                02
+                            </span>
+                            <h3 class="text-base font-extrabold text-charcoal-900 leading-snug mb-2">
+                                Nuestra Filosofía Legal
+                            </h3>
+                            <p class="text-xs sm:text-sm text-charcoal-700 leading-relaxed">
+                                Entendemos que detrás de cada expediente hay personas, decisiones importantes y consecuencias reales. Trabajo con responsabilidad, claridad y dedicación profesional.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-white border border-sand-200 p-5 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-pastel-peach text-charcoal-900 text-xs font-extrabold tracking-wider mb-3">
+                                03
+                            </span>
+                            <h3 class="text-base font-extrabold text-charcoal-900 leading-snug mb-2">
+                                Rigor Técnico y Estrategia
+                            </h3>
+                            <p class="text-xs sm:text-sm text-charcoal-700 leading-relaxed">
+                                Unimos el análisis jurídico profundo con estrategias pragmáticas diseñadas para el fuero provincial de Mendoza. Cada expediente recibe atención enfocada en decisiones de verdadero impacto legal.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enfoque Estratégico y Análisis Técnico Riguroso (UNCUYO) -->
+                <div class="rounded-3xl bg-white border border-sand-200 p-6 sm:p-7 shadow-sm space-y-3">
+                    <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-pastel-mint/75 text-pastel-teal text-xs font-extrabold uppercase tracking-wider">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Universidad Nacional de Cuyo</span>
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal-900 leading-snug">
+                        Enfoque Estratégico y Análisis Técnico Riguroso
+                    </h3>
+                    <p class="text-sm sm:text-base text-charcoal-700 leading-relaxed">
+                        Somos egresados de la <strong class="text-charcoal-900 font-bold">Universidad Nacional de Cuyo</strong>, enfocamos nuestra práctica profesional en brindar asesoramiento y representación legal con alto rigor técnico y visión estratégica.
+                    </p>
+                </div>
+
+                <!-- Nuestra Propuesta de Valor Conjunta -->
+                <div class="pt-2 space-y-4">
+                    <div>
+                        <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-pastel-teal">
+                            Nuestra Propuesta de Valor Conjunta
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal-900 mt-1">
+                            Cómo defendemos cada caso desde el primer día
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="rounded-3xl bg-pastel-mint/75 border border-pastel-teal/20 p-5 shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-white text-pastel-teal flex items-center justify-center mb-3.5 shadow-sm">
+                                    <i class="fa-solid fa-comments text-base"></i>
+                                </div>
+                                <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-charcoal-900 mb-2">
+                                    Comunicación Directa y Transparente
+                                </h4>
+                                <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed">
+                                    Explicamos el estado real de cada caso con lenguaje claro, accesible y sin falsas expectativas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl bg-pastel-pearl border border-pastel-teal/20 p-5 shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-white text-pastel-teal flex items-center justify-center mb-3.5 shadow-sm">
+                                    <i class="fa-solid fa-scale-balanced text-base"></i>
+                                </div>
+                                <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-charcoal-900 mb-2">
+                                    Enfoque Conciliador y Estratégico
+                                </h4>
+                                <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed">
+                                    Buscamos prevenir el litigio cuando es posible y litigar con firmeza absoluta cuando resulta indispensable.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl bg-pastel-peach border border-pastel-teal/20 p-5 shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                            <div>
+                                <div class="w-10 h-10 rounded-xl bg-white text-pastel-teal flex items-center justify-center mb-3.5 shadow-sm">
+                                    <i class="fa-solid fa-user-check text-base"></i>
+                                </div>
+                                <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-charcoal-900 mb-2">
+                                    Atención Personalizada
+                                </h4>
+                                <p class="text-xs sm:text-sm text-charcoal-800 leading-relaxed">
+                                    Cada expediente es atendido directamente por sus titulares con plena dedicación y seguimiento constante.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SUB-BLOQUE: CADA ABOGADO (FOTOS 02 Y 03 CLARAS) ==================== -->
+            <div id="equipo" class="mt-20 pt-14 border-t border-sand-200 reveal-up">
+                <div class="max-w-2xl mb-10">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-pastel-teal">
+                        Titulares del Estudio · Conocé el Staff
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-charcoal-900 mt-1">
+                        Quiénes te representan
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Maximiliano Mori (imag/02) -->
+                    <article class="rounded-3xl bg-white border border-sand-200 p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row gap-6 items-start">
+                        <div class="w-full sm:w-48 aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-sand-200 flex-shrink-0">
+                            <img src="imag/02.jpg"
+                                 onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='imag/02.png';}else{this.onerror=null;this.src='https://placehold.co/440x550/FFFFFF/2A2F35?text=Maximiliano+Mori';}"
+                                 alt="Maximiliano Mori — Abogado · Derecho Simple Estudio Jurídico"
+                                 class="w-full h-full object-cover object-top photo-clear">
+                        </div>
+                        <div class="space-y-3 text-sm text-charcoal-700 leading-relaxed">
+                            <div>
+                                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-pastel-teal">
+                                    Abogado · Egresado UNCUYO
+                                </span>
+                                <h4 class="text-xl font-extrabold text-charcoal-900">
+                                    Maximiliano Mori
+                                </h4>
+                            </div>
+                            <p>
+                                Soy <strong class="text-charcoal-900 font-bold">Maximiliano Mori</strong>, abogado en la provincia de Mendoza, especialista y egresado de la <strong class="text-charcoal-900 font-bold">UNCuyo</strong>.
+                            </p>
+                            <p>
+                                Brindo asesoramiento y representación legal con enfoque estratégico, análisis técnico riguroso y trato personalizado en cada caso. Entiendo que detrás de cada expediente hay personas, decisiones importantes y consecuencias reales. Por eso trabajo con responsabilidad, claridad y dedicación profesional.
+                            </p>
+                            <p class="text-xs font-semibold text-charcoal-800 pt-1">
+                                Junto a Celeste aseguramos darte una representación legal de excelencia. Te invito a que nos sigas en nuestras redes para asesorarte de manera confiable y asertiva.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Celeste Yanzón (imag/03) -->
+                    <article class="rounded-3xl bg-white border border-sand-200 p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row gap-6 items-start">
+                        <div class="w-full sm:w-48 aspect-[4/5] rounded-2xl overflow-hidden bg-white border border-sand-200 flex-shrink-0">
+                            <img src="imag/03.jpg"
+                                 onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='imag/03.png';}else{this.onerror=null;this.src='https://placehold.co/440x550/FFFFFF/2A2F35?text=Celeste+Yanzon';}"
+                                 alt="Celeste Yanzón — Abogada · Derecho Simple Estudio Jurídico"
+                                 class="w-full h-full object-cover object-top photo-clear">
+                        </div>
+                        <div class="space-y-3 text-sm text-charcoal-700 leading-relaxed">
+                            <div>
+                                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-pastel-teal">
+                                    Abogada · Egresada UNCUYO · Maestranda en Derecho de las Familias
+                                </span>
+                                <h4 class="text-xl font-extrabold text-charcoal-900">
+                                    Celeste Yanzón
+                                </h4>
+                            </div>
+                            <p>
+                                Soy <strong class="text-charcoal-900 font-bold">Celeste Yanzón</strong>, abogada en la provincia de Mendoza, especialista y egresada de la <strong class="text-charcoal-900 font-bold">UNCuyo</strong> y maestranda en derecho de las familias.
+                            </p>
+                            <p>
+                                Trabajo desde una mirada estratégica pero humana, entendiendo que detrás de cada expediente hay personas atravesando momentos complejos. Creo en el asesoramiento claro, directo y responsable, buscando siempre soluciones concretas y efectivas; evitando el conflicto con una perspectiva conciliadora.
+                            </p>
+                            <p class="text-xs font-semibold text-charcoal-800 pt-1">
+                                Te invito a que nos sigas en nuestras redes, vas a poder encontrar datos relevantes sobre tus derechos, cómo ejercerlos y por qué es necesario recurrir a un profesional especializado.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. CÓMO TRABAJAMOS ==================== -->
+    <section id="como-trabajamos" class="py-20 sm:py-24 bg-white border-y border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-14 reveal-up">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-pastel-teal">
+                    Cómo Trabajamos
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900 mt-2">
+                    Así de simple es dar el primer paso
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="rounded-3xl bg-sand-50 border border-sand-200 p-8 hover:border-pastel-teal/50 hover:shadow-lg transition-all duration-300 reveal-up">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-12 h-12 rounded-2xl bg-derecho-gradient text-charcoal-900 font-extrabold text-xl flex items-center justify-center border border-pastel-teal/20">1</span>
+                        <i class="fa-brands fa-whatsapp text-2xl text-emerald-700"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-charcoal-900 mb-3">
+                        Nos contás qué te pasó
+                    </h3>
+                    <p class="text-sm sm:text-base text-charcoal-700 leading-relaxed">
+                        Por WhatsApp, formulario o en consulta virtual o presencial en San Martín, Palmira o Las Heras. Escuchamos tu situación y revisamos la documentación que tengas.
+                    </p>
+                </div>
+
+                <div class="rounded-3xl bg-sand-50 border border-sand-200 p-8 hover:border-pastel-teal/50 hover:shadow-lg transition-all duration-300 reveal-up">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-12 h-12 rounded-2xl bg-derecho-gradient text-charcoal-900 font-extrabold text-xl flex items-center justify-center border border-pastel-teal/20">2</span>
+                        <i class="fa-solid fa-compass text-2xl text-pastel-teal"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-charcoal-900 mb-3">
+                        Armamos la estrategia
+                    </h3>
+                    <p class="text-sm sm:text-base text-charcoal-700 leading-relaxed">
+                        Evaluamos todas las alternativas, judiciales y extrajudiciales, y te explicamos con claridad qué se puede reclamar y cómo.
+                    </p>
+                </div>
+
+                <div class="rounded-3xl bg-sand-50 border border-sand-200 p-8 hover:border-pastel-teal/50 hover:shadow-lg transition-all duration-300 reveal-up">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="w-12 h-12 rounded-2xl bg-derecho-gradient text-charcoal-900 font-extrabold text-xl flex items-center justify-center border border-pastel-teal/20">3</span>
+                        <i class="fa-solid fa-gavel text-2xl text-pastel-teal"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-charcoal-900 mb-3">
+                        Te acompañamos hasta la resolución de tu caso
+                    </h3>
+                    <p class="text-sm sm:text-base text-charcoal-700 leading-relaxed">
+                        Llevamos adelante cada trámite y te mantenemos al tanto en cada etapa, hasta que tu caso se resuelve.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ENFOQUE EN UBICACIONES (SAN MARTÍN · PALMIRA · LAS HERAS) ==================== -->
+    <section id="ubicaciones" class="py-20 sm:py-28 bg-derecho-gradient/60 border-b border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
+                <div class="max-w-2xl">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-pastel-teal">
+                        Presencia Territorial · Mendoza
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900 mt-2">
+                        Nuestras ubicaciones de atención
+                    </h2>
+                    <p class="text-base text-charcoal-700 mt-2 leading-relaxed">
+                        Contamos con puntos de atención presencial en <strong>San Martín</strong>, <strong>Palmira</strong> y <strong>Las Heras</strong>, además de consulta <strong>virtual</strong>.
+                    </p>
+                </div>
+                <div class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-white/95 border border-sand-200 text-xs font-bold text-charcoal-800 shadow-sm self-start lg:self-auto">
+                    <i class="fa-solid fa-calendar-check text-pastel-teal text-sm"></i>
+                    <span>Entrevistas con turno previo</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal-up">
+                <!-- San Martín -->
+                <article class="rounded-3xl bg-white border border-sand-200 p-7 shadow-sm hover:shadow-lg hover:border-pastel-teal/40 transition-all duration-300 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-pastel-mint/75 text-pastel-teal text-xs font-extrabold uppercase tracking-wider">
+                                Zona Este
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-derecho-gradient text-charcoal-900 flex items-center justify-center border border-pastel-teal/15">
+                                <i class="fa-solid fa-location-dot text-pastel-teal"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-charcoal-900">San Martín</h3>
+                            <p class="text-sm font-bold text-charcoal-800 mt-1">
+                                Rivadavia 645, M5570 San Martín, Mendoza
+                            </p>
+                        </div>
+
+                        <p class="text-sm text-charcoal-600 leading-relaxed">
+                            Atención presencial en el centro de San Martín para consultas, seguimiento de expedientes y entrevista con los titulares.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-sand-200/80 flex flex-col gap-2.5">
+                        <a href="https://www.google.com/maps/place/Rivadavia+645,+M5570+San+Mart%C3%ADn,+Mendoza/@-33.0825448,-68.4642591,17z/data=!3m1!4b1!4m6!3m5!1s0x967e4311d68ed19b:0x6fb6a82b2bd820ee!8m2!3d-33.0825493!4d-68.4616842!16s%2Fg%2F11wb2r_j96?entry=tts&g_ep=EgoyMDI2MDcyNy4wIPu8ASoASAFQAw%3D%3D&skid=d9776835-155d-4cd6-aee4-aca26d38327f"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white font-bold text-xs sm:text-sm transition-colors">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                        <button type="button" onclick="selectLocationAndScroll('Presencial (San Martín)')"
+                                class="w-full inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-sand-50 hover:bg-sand-100 text-charcoal-800 font-bold text-xs border border-sand-200 transition-colors">
+                            <i class="fa-regular fa-calendar text-pastel-teal"></i>
+                            <span>Solicitar turno en San Martín</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Palmira -->
+                <article class="rounded-3xl bg-white border border-sand-200 p-7 shadow-sm hover:shadow-lg hover:border-pastel-teal/40 transition-all duration-300 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-pastel-peach text-charcoal-900 text-xs font-extrabold uppercase tracking-wider">
+                                Zona Este
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-derecho-gradient text-charcoal-900 flex items-center justify-center border border-pastel-teal/15">
+                                <i class="fa-solid fa-location-dot text-pastel-teal"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-charcoal-900">Palmira</h3>
+                            <p class="text-sm font-bold text-charcoal-800 mt-1">
+                                Di Paola 170, M5584 Palmira, Mendoza
+                            </p>
+                        </div>
+
+                        <p class="text-sm text-charcoal-600 leading-relaxed">
+                            Punto de atención cercano en Palmira para asesoramiento jurídico claro, entrega de documentación y consulta presencial.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-sand-200/80 flex flex-col gap-2.5">
+                        <a href="https://www.google.com/maps/place/Di+Paola+170,+M5584+Palmira,+Mendoza/@-33.0518975,-68.5662227,17z/data=!3m1!4b1!4m5!3m4!1s0x967e6986b57ebce9:0x5fe924161979e334!8m2!3d-33.0518975!4d-68.5662227?authuser=0&hl=es-419&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white font-bold text-xs sm:text-sm transition-colors">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                        <button type="button" onclick="selectLocationAndScroll('Presencial (Palmira)')"
+                                class="w-full inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-sand-50 hover:bg-sand-100 text-charcoal-800 font-bold text-xs border border-sand-200 transition-colors">
+                            <i class="fa-regular fa-calendar text-pastel-teal"></i>
+                            <span>Solicitar turno en Palmira</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Las Heras -->
+                <article class="rounded-3xl bg-white border border-sand-200 p-7 shadow-sm hover:shadow-lg hover:border-pastel-teal/40 transition-all duration-300 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-pastel-pearl text-pastel-teal text-xs font-extrabold uppercase tracking-wider">
+                                Gran Mendoza
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-derecho-gradient text-charcoal-900 flex items-center justify-center border border-pastel-teal/15">
+                                <i class="fa-solid fa-location-dot text-pastel-teal"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-charcoal-900">Las Heras</h3>
+                            <p class="text-sm font-bold text-charcoal-800 mt-1">
+                                Rivero &amp; Nelson Mandela, M5539 Las Heras, Mendoza
+                            </p>
+                        </div>
+
+                        <p class="text-sm text-charcoal-600 leading-relaxed">
+                            Atención en Las Heras para consultas presenciales, revisión de casos y acompañamiento legal directo.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-sand-200/80 flex flex-col gap-2.5">
+                        <a href="https://www.google.com/maps/place/Rivero+%26+Nelson+Mandela,+M5539+Las+Heras,+Mendoza/@-32.8511095,-68.853297,17z/data=!3m1!4b1!4m6!3m5!1s0x967e08861cbe2735:0xccab13f22a91ef16!8m2!3d-32.8511095!4d-68.853297!16s%2Fg%2F11h9vq0y31?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white font-bold text-xs sm:text-sm transition-colors">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                        <button type="button" onclick="selectLocationAndScroll('Presencial (Las Heras)')"
+                                class="w-full inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-sand-50 hover:bg-sand-100 text-charcoal-800 font-bold text-xs border border-sand-200 transition-colors">
+                            <i class="fa-regular fa-calendar text-pastel-teal"></i>
+                            <span>Solicitar turno en Las Heras</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. TODAS LAS ÁREAS DE PRÁCTICA ==================== -->
+    <section id="otros-temas" class="py-20 sm:py-24 bg-white">
+        <span id="transito" class="block -mt-24 pt-24"></span>
+        <span id="sucesiones" class="block -mt-24 pt-24"></span>
+        <span id="divorcios" class="block -mt-24 pt-24"></span>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12 reveal-up">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-pastel-teal">
+                    Áreas de Práctica
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900 mt-2">
+                    Todas las materias en las que te asesoramos
+                </h2>
+                <p class="text-base text-charcoal-600 mt-2">
+                    Seleccioná el motivo de tu consulta y escribinos directo por WhatsApp.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal-up">
+                <a data-wa-topic="Derecho de Familia" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-mint/70 text-pastel-teal flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-people-roof text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Derecho de Familia
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+
+                <a data-wa-topic="Derecho del Consumidor" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-peach text-charcoal-900 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Derecho del Consumidor
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+
+                <a data-wa-topic="Sucesiones" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-pearl text-pastel-teal flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-file-signature text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Sucesiones
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+
+                <a data-wa-topic="Derecho Administrativo" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-mint/70 text-pastel-teal flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-building-columns text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Derecho Administrativo
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+
+                <a data-wa-topic="Derecho del trabajo" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-peach text-charcoal-900 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-briefcase text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Derecho del trabajo
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+
+                <a data-wa-topic="Derecho penal" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-pearl text-pastel-teal flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-gavel text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Derecho penal
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+
+                <a data-wa-topic="Contratos" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-mint/70 text-pastel-teal flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-file-contract text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Contratos
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+
+                <a data-wa-topic="Accidentes de tránsito" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-peach text-charcoal-900 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-car-burst text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Accidentes de tránsito
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+
+                <a data-wa-topic="Daños y perjuicios" href="#"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group rounded-2xl bg-sand-50 border border-sand-200 p-6 flex items-center justify-between hover:border-pastel-teal hover:shadow-md transition-all">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-11 h-11 rounded-xl bg-pastel-pearl text-pastel-teal flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-scale-balanced text-lg"></i>
+                        </div>
+                        <span class="font-extrabold text-charcoal-900 group-hover:text-pastel-teal transition-colors">
+                            Daños y perjuicios
+                        </span>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-emerald-700 text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTANOS TU CASO + COMUNICATE CON NOSOTROS ==================== -->
+    <section id="contacto" class="py-20 sm:py-28 bg-sand-100 border-t border-sand-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12 reveal-up">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-[0.22em] text-pastel-teal">
+                    Contacto
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-charcoal-900 leading-tight mt-2">
+                    Contanos tu caso
+                </h2>
+                <p class="text-base text-charcoal-700 leading-relaxed mt-2">
+                    Atención directa a cargo de <strong>Maximiliano Mori</strong> y <strong>Celeste Yanzón</strong>. Elegí el canal que te resulte más cómodo o enviá tu consulta en segundos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                <!-- Columna Izquierda: Canales Directos + Direcciones Exactas -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-6 reveal-up">
+                    <div class="rounded-3xl bg-white border border-sand-200 p-6 sm:p-7 shadow-sm space-y-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-extrabold text-charcoal-900">
+                                Comunicate con nosotros
+                            </h3>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-pastel-teal bg-pastel-mint/70 px-2.5 py-1 rounded-full">
+                                Respuesta ágil
+                            </span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <a href="https://www.instagram.com/derechosimple_estudio"
+                               target="_blank" rel="noopener noreferrer"
+                               class="group flex items-center justify-between p-3.5 rounded-2xl bg-sand-50 hover:bg-derecho-gradient border border-sand-200/90 hover:border-pastel-teal/30 transition-all duration-300">
+                                <div class="flex items-center space-x-3.5">
+                                    <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                                        <i class="fa-brands fa-instagram text-lg"></i>
+                                    </span>
+                                    <div>
+                                        <span class="block text-sm font-extrabold text-charcoal-900">Instagram</span>
+                                        <span class="block text-xs text-charcoal-600">@derechosimple_estudio</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-charcoal-600 group-hover:text-pastel-teal transition-colors"></i>
+                            </a>
+
+                            <a data-wa-link="survey" href="#"
+                               target="_blank" rel="noopener noreferrer"
+                               class="group flex items-center justify-between p-3.5 rounded-2xl bg-sand-50 hover:bg-derecho-gradient border border-sand-200/90 hover:border-pastel-teal/30 transition-all duration-300">
+                                <div class="flex items-center space-x-3.5">
+                                    <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    </span>
+                                    <div>
+                                        <span class="block text-sm font-extrabold text-charcoal-900">WhatsApp</span>
+                                        <span class="block text-xs text-charcoal-600">+54 9 261 777-9391</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right text-xs text-charcoal-600 group-hover:translate-x-0.5 group-hover:text-pastel-teal transition-all"></i>
+                            </a>
+
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeeURz07ZedAn4dzqS2p-ziC_nYtgIKyp0J-di99Maz7A9Fjw/viewform"
+                               target="_blank" rel="noopener noreferrer"
+                               class="group flex items-center justify-between p-3.5 rounded-2xl bg-sand-50 hover:bg-derecho-gradient border border-sand-200/90 hover:border-pastel-teal/30 transition-all duration-300">
+                                <div class="flex items-center space-x-3.5">
+                                    <span class="w-10 h-10 rounded-xl bg-pastel-teal text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                                        <i class="fa-solid fa-list-check text-sm"></i>
+                                    </span>
+                                    <div>
+                                        <span class="block text-sm font-extrabold text-charcoal-900">Formulario de consulta</span>
+                                        <span class="block text-xs text-charcoal-600">Cuestionario detallado en Google Forms</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-charcoal-600 group-hover:text-pastel-teal transition-colors"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-white border border-sand-200 p-5 shadow-sm space-y-3">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-pastel-teal">
+                            Sedes Presenciales · Mendoza
+                        </p>
+                        <div class="space-y-2.5 text-xs">
+                            <a href="https://www.google.com/maps/place/Rivadavia+645,+M5570+San+Mart%C3%ADn,+Mendoza/@-33.0825448,-68.4642591,17z/data=!3m1!4b1!4m6!3m5!1s0x967e4311d68ed19b:0x6fb6a82b2bd820ee!8m2!3d-33.0825493!4d-68.4616842!16s%2Fg%2F11wb2r_j96?entry=tts&g_ep=EgoyMDI2MDcyNy4wIPu8ASoASAFQAw%3D%3D&skid=d9776835-155d-4cd6-aee4-aca26d38327f"
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-2.5 rounded-xl bg-sand-50 hover:bg-sand-100 transition-colors">
+                                <span class="font-bold text-charcoal-900">San Martín · Rivadavia 645</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-pastel-teal"></i>
+                            </a>
+                            <a href="https://www.google.com/maps/place/Di+Paola+170,+M5584+Palmira,+Mendoza/@-33.0518975,-68.5662227,17z/data=!3m1!4b1!4m5!3m4!1s0x967e6986b57ebce9:0x5fe924161979e334!8m2!3d-33.0518975!4d-68.5662227?authuser=0&hl=es-419&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-2.5 rounded-xl bg-sand-50 hover:bg-sand-100 transition-colors">
+                                <span class="font-bold text-charcoal-900">Palmira · Di Paola 170</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-pastel-teal"></i>
+                            </a>
+                            <a href="https://www.google.com/maps/place/Rivero+%26+Nelson+Mandela,+M5539+Las+Heras,+Mendoza/@-32.8511095,-68.853297,17z/data=!3m1!4b1!4m6!3m5!1s0x967e08861cbe2735:0xccab13f22a91ef16!8m2!3d-32.8511095!4d-68.853297!16s%2Fg%2F11h9vq0y31?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                               target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-between p-2.5 rounded-xl bg-sand-50 hover:bg-sand-100 transition-colors">
+                                <span class="font-bold text-charcoal-900">Las Heras · Rivero &amp; Nelson Mandela</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-pastel-teal"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario Rápido Directo a WhatsApp -->
+                <div class="lg:col-span-7 reveal-up">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="h-full rounded-3xl bg-white border border-sand-200 p-6 sm:p-9 shadow-sm flex flex-col justify-between space-y-5">
+                        <div class="space-y-5">
+                            <div class="border-b border-sand-200 pb-4 flex items-start justify-between gap-4">
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-charcoal-900">Consulta Jurídica Rápida</h3>
+                                    <p class="text-xs sm:text-sm text-charcoal-600 mt-1">
+                                        Completá los datos y abrimos WhatsApp con tu consulta ya redactada.
+                                    </p>
+                                </div>
+                                <span class="hidden sm:inline-flex items-center space-x-1.5 text-xs font-semibold text-charcoal-600 bg-sand-100 px-3 py-1.5 rounded-xl border border-sand-200 flex-shrink-0">
+                                    <i class="fa-solid fa-lock text-pastel-teal"></i>
+                                    <span>Confidencial</span>
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-2">
+                                        Nombre y Apellido *
+                                    </label>
+                                    <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre y apellido"
+                                           class="w-full px-4 py-3 rounded-xl bg-sand-50/80 border border-sand-300 text-sm text-charcoal-900 placeholder:text-charcoal-600/60 focus:bg-white focus:outline-none focus:border-pastel-teal focus:ring-2 focus:ring-pastel-teal/20 transition-all">
+                                </div>
+                                <div>
+                                    <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-2">
+                                        Teléfono
+                                    </label>
+                                    <input id="telefono" name="telefono" type="tel" placeholder="Ej.: 261 777-9391"
+                                           class="w-full px-4 py-3 rounded-xl bg-sand-50/80 border border-sand-300 text-sm text-charcoal-900 placeholder:text-charcoal-600/60 focus:bg-white focus:outline-none focus:border-pastel-teal focus:ring-2 focus:ring-pastel-teal/20 transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="preferencia" class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-2">
+                                        Modalidad / Sede de consulta *
+                                    </label>
+                                    <select id="preferencia" name="preferencia" required
+                                            class="w-full px-4 py-3 rounded-xl bg-sand-50/80 border border-sand-300 text-sm text-charcoal-900 focus:bg-white focus:outline-none focus:border-pastel-teal focus:ring-2 focus:ring-pastel-teal/20 transition-all">
+                                        <option value="Presencial (San Martín — Rivadavia 645)">Presencial · San Martín (Rivadavia 645)</option>
+                                        <option value="Presencial (Palmira — Di Paola 170)">Presencial · Palmira (Di Paola 170)</option>
+                                        <option value="Presencial (Las Heras — Rivero & Nelson Mandela)">Presencial · Las Heras (Rivero &amp; Nelson Mandela)</option>
+                                        <option value="Virtual">Consulta Virtual</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="tema" class="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-2">
+                                        Motivo de consulta *
+                                    </label>
+                                    <select id="tema" name="tema" required
+                                            class="w-full px-4 py-3 rounded-xl bg-sand-50/80 border border-sand-300 text-sm text-charcoal-900 focus:bg-white focus:outline-none focus:border-pastel-teal focus:ring-2 focus:ring-pastel-teal/20 transition-all">
+                                        <option value="Derecho de Familia">Derecho de Familia</option>
+                                        <option value="Derecho del Consumidor">Derecho del Consumidor</option>
+                                        <option value="Sucesiones">Sucesiones</option>
+                                        <option value="Derecho Administrativo">Derecho Administrativo</option>
+                                        <option value="Accidentes de tránsito">Accidentes de tránsito</option>
+                                        <option value="Derecho del trabajo">Derecho del trabajo</option>
+                                        <option value="Derecho penal">Derecho penal</option>
+                                        <option value="Contratos">Contratos</option>
+                                        <option value="Daños y perjuicios">Daños y perjuicios</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-charcoal-700">
+                                        Contanos brevemente tu situación (opcional)
+                                    </label>
+                                    <span id="mensaje-counter" class="text-[11px] font-medium text-charcoal-600">0 / 400</span>
+                                </div>
+                                <textarea id="mensaje" name="mensaje" rows="3" maxlength="400"
+                                          oninput="updateMessageCounter()"
+                                          placeholder="Contanos qué ocurrió o qué trámite necesitás iniciar..."
+                                          class="w-full px-4 py-3 rounded-xl bg-sand-50/80 border border-sand-300 text-sm text-charcoal-900 placeholder:text-charcoal-600/60 focus:bg-white focus:outline-none focus:border-pastel-teal focus:ring-2 focus:ring-pastel-teal/20 transition-all"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-sand-200/70">
+                            <button type="submit"
+                                    class="inline-flex items-center justify-center space-x-2.5 px-7 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm hover:shadow transition-all">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Enviar por WhatsApp</span>
+                            </button>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeeURz07ZedAn4dzqS2p-ziC_nYtgIKyp0J-di99Maz7A9Fjw/viewform"
+                               target="_blank" rel="noopener noreferrer"
+                               class="text-xs font-bold text-pastel-teal hover:text-pastel-tealDark transition-colors">
+                                O abrir cuestionario en Google Forms ↗
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-charcoal-950 text-sand-100 py-14 border-t border-charcoal-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-charcoal-800">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-12 h-12 rounded-2xl overflow-hidden bg-derecho-gradient border border-charcoal-700 flex-shrink-0">
+                        <img src="imag/00.png"
+                             onerror="if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='00.png';}else{this.onerror=null;this.style.display='none';}"
+                             alt="Derecho Simple · Estudio Jurídico"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="text-lg font-extrabold tracking-tight text-white">DERECHO SIMPLE</p>
+                        <p class="text-xs uppercase tracking-[0.22em] text-sand-300 mt-0.5">San Martín · Palmira · Las Heras · Egresados UNCUYO</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-6 text-sm text-sand-200">
+                    <a href="#ubicaciones" class="hover:text-white transition-colors">Ubicaciones</a>
+                    <button type="button" onclick="openSpecialty('transito', true)" class="hover:text-white transition-colors">Tránsito</button>
+                    <button type="button" onclick="openSpecialty('sucesiones', true)" class="hover:text-white transition-colors">Sucesiones</button>
+                    <button type="button" onclick="openSpecialty('divorcios', true)" class="hover:text-white transition-colors">Familia</button>
+                    <a href="https://www.instagram.com/derechosimple_estudio" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Instagram</a>
+                    <a href="#inicio" class="hover:text-white transition-colors">Volver arriba ↑</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-sand-300/80">
+                <p>© <span id="current-year">2026</span> Derecho Simple — Estudio jurídico laboral y civil.</p>
+                <p>Información orientativa. Cada caso se evalúa de manera personalizada.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN FLOTANTE WHATSAPP ==================== -->
+    <a data-wa-link="survey" href="#"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Consultar por WhatsApp"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-xl whatsapp-pulse-btn transition-transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- ==================== SCRIPTS INTERACTIVOS ==================== -->
+    <script>
+        const WHATSAPP_PHONE = '542617779391';
+        const DEFAULT_SURVEY_MESSAGE =
+`¡Hola! Gracias por comunicarte con *Derecho Simple* Estudio Juridico.
+
+Te dejamos esta breve encuesta para que podamos asesorarte de la mejor manera
+
+▪ NOMBRE Y APELLIDO
+▪ TELÉFONO
+▪ PREFERENCIA ( Consulta Virtual o Presencial)`;
+
+        function buildWaUrl(text = DEFAULT_SURVEY_MESSAGE) {
+            return `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(text)}`;
+        }
+
+        function buildTopicWaMessage(topicLabel) {
+            return `${DEFAULT_SURVEY_MESSAGE}\n▪ MOTIVO DE CONSULTA: ${topicLabel}`;
+        }
+
+        document.querySelectorAll('[data-wa-link="survey"]').forEach(el => {
+            el.href = buildWaUrl(DEFAULT_SURVEY_MESSAGE);
+        });
+
+        document.querySelectorAll('[data-wa-topic]').forEach(el => {
+            const topic = el.getAttribute('data-wa-topic');
+            el.href = buildWaUrl(buildTopicWaMessage(topic));
+        });
+
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            mobileMenuIcon.classList.toggle('fa-bars', !isHidden);
+            mobileMenuIcon.classList.toggle('fa-xmark', isHidden);
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            mobileMenuIcon.classList.add('fa-bars');
+            mobileMenuIcon.classList.remove('fa-xmark');
+        }
+
+        const specialtySelectValues = {
+            transito: 'Accidentes de tránsito',
+            sucesiones: 'Sucesiones',
+            divorcios: 'Derecho de Familia'
+        };
+
+        function openSpecialty(key, shouldScroll = false) {
+            const temaSelect = document.getElementById('tema');
+            if (temaSelect && specialtySelectValues[key]) {
+                temaSelect.value = specialtySelectValues[key];
+            }
+
+            if (shouldScroll) {
+                document.getElementById('otros-temas').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function selectLocationAndScroll(locationValue) {
+            const prefSelect = document.getElementById('preferencia');
+            if (prefSelect) {
+                const match = Array.from(prefSelect.options).find(opt => opt.value.includes(locationValue.replace('Presencial (', '').split(' —')[0]));
+                if (match) prefSelect.value = match.value;
+            }
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
+
+        const heroParallax = document.getElementById('hero-parallax-wrapper');
+        if (heroParallax && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            window.addEventListener('scroll', () => {
+                const offset = Math.min(window.scrollY * 0.08, 36);
+                heroParallax.style.transform = `translate3d(0, ${offset}px, 0)`;
+            }, { passive: true });
+        }
+
+        function updateMessageCounter() {
+            const textarea = document.getElementById('mensaje');
+            const counter = document.getElementById('mensaje-counter');
+            if (textarea && counter) {
+                counter.textContent = `${textarea.value.length} / ${textarea.maxLength}`;
+            }
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('nombre').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
+            const tema = document.getElementById('tema').value;
+            const preferencia = document.getElementById('preferencia').value;
+            const mensaje = document.getElementById('mensaje').value.trim();
+
+            let text =
+`¡Hola! Gracias por comunicarte con *Derecho Simple* Estudio Juridico.
+
+Te dejamos esta breve encuesta para que podamos asesorarte de la mejor manera
+
+▪ NOMBRE Y APELLIDO: ${nombre}
+▪ TELÉFONO: ${telefono || 'A coordinar'}
+▪ PREFERENCIA: ${preferencia}
+▪ MOTIVO DE CONSULTA: ${tema}`;
+
+            if (mensaje) {
+                text += `\n▪ DETALLE: ${mensaje}`;
+            }
+
+            window.open(buildWaUrl(text), '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
